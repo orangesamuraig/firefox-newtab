@@ -1,0 +1,26 @@
+{
+  "manifest_version": 2,
+  "name": "Gruvbox New Tab",
+  "version": "2.4.0",
+  "description": "New tab page with live Google Calendar, Gmail and Canvas feeds.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "gruvbox-newtab@troymallari",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    }
+  },
+  "chrome_url_overrides": {
+    "newtab": "newtab.html"
+  },
+  "permissions": [
+    "storage",
+    "https://mail.google.com/*",
+    "https://calendar.google.com/*",
+    "https://umd.instructure.com/*"
+  ]
+}

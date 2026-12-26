@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>New Tab</title>
+<link rel="stylesheet" href="newtab.css">
+</head>
+<body>
+<main>
+<div id="rail">
+<nav class="card" aria-label="Shortcuts">
+  <a href="https://claude.ai" title="Claude" aria-label="Claude"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18M6 6l12 12M18 6L6 18"/></svg></i></a>
+  <a href="https://umd.instructure.com" title="Canvas" aria-label="Canvas"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0v-5M22 9v6"/></svg></i></a>
+  <a href="https://calendar.google.com" title="Calendar" aria-label="Calendar"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></i></a>
+  <a href="https://drive.google.com" title="Drive" aria-label="Drive"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h6l2 3h10v10H3z"/></svg></i></a>
+  <a href="https://mail.google.com" title="Gmail" aria-label="Gmail"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg></i></a>
+  <a href="https://www.linkedin.com" title="LinkedIn" aria-label="LinkedIn"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-8 12-8 12 0M16 5a3 3 0 010 6M18 15c3 1 3 3 3 5"/></svg></i></a>
+</nav>
+<canvas id="scene" role="img" aria-label="Pixel art campsite that follows the time of day"></canvas>
+</div>
+<section class="card pane" id="calendar">
+  <div class="head"><h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Calendar <small id="calnote">Loading</small></h2><div><button class="icon reload" title="Reload" aria-label="Reload"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 5v6h-6"/></svg></button><button class="icon expand" title="Expand" aria-label="Expand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="grow" d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/><path class="shrink" d="M20 10h-6V4M4 14h6v6M14 10l6-6M10 14l-6 6"/></svg></button><a class="icon" href="https://calendar.google.com" title="Open in tab" aria-label="Open in tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5h10v10M19 5L6 18"/></svg></a></div></div>
+  <form id="setup" hidden>
+    <p>Paste your calendar's secret link. It is saved only in this Firefox.</p>
+    <input id="link" type="password" autocomplete="off" aria-label="Secret calendar link" placeholder="https://calendar.google.com/calendar/ical/...">
+    <button>Save</button>
+    <p id="linkerror" role="alert"></p>
+    <p>Google Calendar settings, your calendar's name, Integrate calendar, <b>Secret address in iCal format</b>. <a href="https://calendar.google.com/calendar/r/settings">Open settings</a></p>
+  </form>
+  <div id="calbody" hidden>
+    <div class="bar"><button id="today">Today</button><button id="prev" aria-label="Previous">&lsaquo;</button><button id="next" aria-label="Next">&rsaquo;</button><strong id="range"></strong><span></span><button id="week">Week</button><button id="day">Day</button><button id="forget">Change link</button></div>
+    <div class="cols" id="dayhead"></div><div class="cols" id="allday"></div>
+    <div id="scroll"><div class="cols" id="grid"></div></div>
+  </div>
+</section>
+<section class="card pane" id="gmail">
+  <div class="head"><h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg>Gmail <small id="mailnote">Loading</small></h2><div><button class="icon reload" title="Reload" aria-label="Reload"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 5v6h-6"/></svg></button><button class="icon expand" title="Expand" aria-label="Expand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="grow" d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/><path class="shrink" d="M20 10h-6V4M4 14h6v6M14 10l6-6M10 14l-6 6"/></svg></button><a class="icon" href="https://mail.google.com/mail/?view=cm&amp;fs=1" title="Compose" aria-label="Compose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z"/></svg></a><a class="icon" href="https://mail.google.com" title="Open in tab" aria-label="Open in tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5h10v10M19 5L6 18"/></svg></a></div></div>
+  <div id="mail"></div>
+</section>
+<section class="card pane" id="canvas">
+  <div class="head"><h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0v-5M22 9v6"/></svg>Canvas <small id="canvasnote">Loading</small></h2><div><button class="icon reload" title="Reload" aria-label="Reload"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 5v6h-6"/></svg></button><button class="icon expand" title="Expand" aria-label="Expand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="grow" d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/><path class="shrink" d="M20 10h-6V4M4 14h6v6M14 10l6-6M10 14l-6 6"/></svg></button><a class="icon" href="https://umd.instructure.com" title="Open in tab" aria-label="Open in tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5h10v10M19 5L6 18"/></svg></a></div></div>
+  <div id="canvaslist"></div>
+</section>
+</main>
+<script type="module" src="newtab.js"></script>
+</body>
+</html>
