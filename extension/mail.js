@@ -1,5 +1,5 @@
 // Unread mail in the Primary tab, from Gmail's own feed and existing sign-in.
-import { $, el, fmt, time, safeUrl } from "./common.js";
+import { $, el, fmt, time, gap, safeUrl, note } from "./common.js";
 const GMAIL = "https://mail.google.com";
 // First: Primary messages still in the inbox. Second: the older Primary label.
 const FEEDS = ["%5Esq_ig_i_personal", "%5Esmartlabel_personal"];
@@ -15,13 +15,10 @@ async function feed(label) {
 const get = (n, tag) => n.getElementsByTagName(tag)[0]?.textContent.trim() || "";
 
 function row(n) {
-  const a = el("a", "m");
+  const a = el("a", "mail"), d = new Date(get(n, "issued")), top = el("div");
   a.href = safeUrl(n.getElementsByTagName("link")[0]?.getAttribute("href") || "", GMAIL);
-  const d = new Date(get(n, "issued"));
-  const today = d.toDateString() === new Date().toDateString();
-  const top = el("div");
-  top.append(el("b", "", get(n, "name")), el("time", "", today ? time(d) : fmt(d, { month: "short", day: "numeric" })));
-  a.append(top, el("strong", "", get(n, "title") || "(No subject)"), el("p", "", get(n, "summary")));
+  top.append(el("b", "", get(n, "name")), el("time", "", gap(d) ? fmt(d, { month: "short", day: "numeric" }) : time(d)));
+  a.append(top, el("p", "sub", get(n, "title") || "(No subject)"), el("p", "", get(n, "summary")));
   return a;
 }
 export async function loadMail() {
@@ -29,7 +26,7 @@ export async function loadMail() {
     let xml = await feed(FEEDS[0]);
     if (!xml.getElementsByTagName("entry").length) xml = await feed(FEEDS[1]);
     const rows = [...xml.getElementsByTagName("entry")].map(row);
-    $("mail").replaceChildren(...(rows.length ? rows : [el("p", "empty", "No unread mail in Primary.")]));
-    $("mailnote").textContent = `${get(xml, "fullcount") || rows.length} unread in Primary, updated ${time(new Date())}`;
-  } catch (e) { $("mailnote").textContent = "Could not load: " + e.message; }
+    $("mails").replaceChildren(...(rows.length ? rows : [el("p", "none", "No unread mail in Primary.")]));
+    note("mailnote", `${get(xml, "fullcount") || rows.length} unread in Primary`);
+  } catch (e) { note("mailnote", "Could not load: " + e.message, true); }
 }

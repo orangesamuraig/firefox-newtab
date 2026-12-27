@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "Gruvbox New Tab",
-  "version": "2.4.0",
+  "version": "3.0.0",
   "description": "New tab page with live Google Calendar, Gmail and Canvas feeds.",
   "browser_specific_settings": {
     "gecko": {
